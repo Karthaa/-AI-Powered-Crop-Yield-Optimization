@@ -6,6 +6,24 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import time
+import os
+import train_model  # import your training script
+
+# Load the saved model
+if os.path.exists("crop_yield_model.pkl"):
+    bundle = joblib.load("crop_yield_model.pkl")
+    model = bundle["model"]
+    encoders = bundle["encoders"]
+    columns = bundle["columns"]
+    model_loaded = True
+else:
+    # Auto-train if model not found
+    train_model.main()  # <-- wrap your training code into a function
+    bundle = joblib.load("crop_yield_model.pkl")
+    model = bundle["model"]
+    encoders = bundle["encoders"]
+    columns = bundle["columns"]
+    model_loaded = True
 
 # Configure Streamlit page
 st.set_page_config(
@@ -996,4 +1014,5 @@ st.markdown("""
         </div>
     </div>
 </div>
+
 """, unsafe_allow_html=True)
