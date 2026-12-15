@@ -1,0 +1,6 @@
+__pycache__/
+*.pkl
+.venv/
+.env
+v2/data.json
+v2/model.json
