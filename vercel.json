@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "python3 -m pip install -r v2/pipeline/requirements.txt",
-  "buildCommand": "mkdir -p dist && python3 v2/pipeline/build.py crop_yield.csv dist && cp v2/index.html v2/style.css v2/app.js dist/",
+  "installCommand": "python3 -m venv .venv && .venv/bin/pip install -r v2/pipeline/requirements.txt",
+  "buildCommand": "mkdir -p dist && .venv/bin/python v2/pipeline/build.py crop_yield.csv dist && cp v2/index.html v2/style.css v2/app.js dist/",
   "outputDirectory": "dist",
   "headers": [
     {
